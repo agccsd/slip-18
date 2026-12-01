@@ -1,0 +1,100 @@
+SLIP 18
+================================================================================
+Q.1 – FULL STACK DEVELOPMENT (REACT.JS)
+============================================================================
+File Name:
+App.jsx
+
+Required Setup:
+No extra npm packages required. (Optional: place your own `profile.jpg` in the project's `public/` folder and set `src="/profile.jpg"`).
+
+Program:
+import React from "react";
+
+function App() {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial, sans-serif" }}>
+      <h2>My Profile</h2>
+      <img
+        src="https://via.placeholder.com/150"
+        alt="Profile"
+        width="150"
+        height="150"
+        style={{ borderRadius: "50%" }}
+      />
+      <h3>Name: Your Name</h3>
+      <h3>Bio: Student</h3>
+      <p>
+        I am a Computer Science student. I am interested in programming and
+        web development.
+      </p>
+    </div>
+  );
+}
+
+export default App;
+
+How to Run:
+1. Create a React + Vite project: npm create vite@latest my-app -- --template react
+2. Navigate into the folder and install dependencies: cd my-app && npm install
+3. Replace the contents of src/App.jsx with the code above.
+4. Start the development server: npm run dev
+
+================================================================================
+Q.2 – MACHINE LEARNING (PYTHON)
+================================================
+
+Required Libraries:
+pip install pandas scikit-learn
+
+Required Dataset:
+- Status: External CSV file required (not included in the PDF).
+- Filename: data_banknote_authentication.csv
+- Placement: Place data_banknote_authentication.csv in the same directory as the Python script.
+- Expected Format: Headerless CSV with 5 columns corresponding to Variance, Skewness, Curtosis, Entropy, Class (0 = Genuine, 1 = Forged).
+
+Program:
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# Load headerless UCI Banknote Authentication dataset
+data = pd.read_csv("data_banknote_authentication.csv", header=None)
+data.columns = ["Variance", "Skewness", "Curtosis", "Entropy", "Class"]
+
+# Separate features and target
+X = data.drop("Class", axis=1)
+y = data["Class"]
+
+# Split dataset into training and testing sets
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train Decision Tree Classifier
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X_train, y_train)
+
+# Evaluate accuracy
+y_pred = model.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Accuracy: {accuracy * 100:.2f}%")
+
+# Predict whether a new banknote specimen is Genuine (0) or Forged (1)
+banknote = pd.DataFrame(
+    [[3.6, 8.6, -2.5, -1.0]],
+    columns=["Variance", "Skewness", "Curtosis", "Entropy"],
+)
+result = model.predict(banknote)
+
+if result[0] == 0:
+    print("Banknote is Genuine")
+else:
+    print("Banknote is Forged")
+
+How to Run:
+1. Ensure data_banknote_authentication.csv is placed in the same directory as your script.
+2. Save the code as slip18_q2.py
+3. Install libraries: pip install pandas scikit-learn
+4. Run the script: python slip18_q2.py
